@@ -100,7 +100,7 @@ export default function WardenDashboardPortal() {
         {recentStudents.length > 0 ? (
           <div className="space-y-4">
             {recentStudents.map(student => (
-              <div key={student.id} className="flex flex-col gap-4 rounded-[28px] border border-brand-border/70 bg-[#fafbff] p-5 lg:flex-row lg:items-center lg:justify-between">
+              <div key={student.id} className="flex flex-col gap-4 rounded-[28px] border border-brand-border/70 bg-[#FFFFFF] p-5 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex items-center gap-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500 text-sm font-bold text-white">
                     {student.name?.charAt(0)?.toUpperCase()}

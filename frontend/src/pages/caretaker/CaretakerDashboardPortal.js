@@ -68,7 +68,7 @@ export default function CaretakerDashboardPortal() {
           {recentComplaints.length > 0 ? (
             <div className="space-y-4">
               {recentComplaints.map(complaint => (
-                <div key={complaint.id} className="rounded-[28px] border border-brand-border/70 bg-[#fafbff] p-5">
+                <div key={complaint.id} className="rounded-[28px] border border-brand-border/70 bg-[#FFFFFF] p-5">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center gap-2">

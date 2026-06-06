@@ -62,7 +62,7 @@ export default function StudentNoticesPortal() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.04 }}
-                className="rounded-[28px] border border-brand-border/70 bg-[#fafbff] p-5"
+                className="rounded-[28px] border border-brand-border/70 bg-[#FFFFFF] p-5"
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-primary/10 text-brand-primary">

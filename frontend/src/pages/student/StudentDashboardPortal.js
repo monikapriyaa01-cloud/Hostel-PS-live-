@@ -70,22 +70,22 @@ export default function StudentDashboardPortal() {
                   <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">Room Number</div>
                   <div className="mt-3 font-display text-5xl font-black tracking-[-0.04em]">{student.room_number}</div>
                 </div>
-                <div className="rounded-[28px] border border-brand-border/70 bg-[#fafbff] p-6">
+                <div className="rounded-[28px] border border-brand-border/70 bg-[#FFFFFF] p-6">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-muted">Hostel</div>
                   <div className="mt-3 font-display text-4xl font-black tracking-[-0.04em] text-brand-text">{getHostelName(student.block)}</div>
                 </div>
-                <div className="rounded-[28px] border border-brand-border/70 bg-[#fafbff] p-6">
+                <div className="rounded-[28px] border border-brand-border/70 bg-[#FFFFFF] p-6">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-muted">Floor</div>
                   <div className="mt-3 font-display text-4xl font-black tracking-[-0.04em] text-brand-text">{student.floor}</div>
                 </div>
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="rounded-[24px] border border-brand-border/70 bg-[#fafbff] px-5 py-4">
+                <div className="rounded-[24px] border border-brand-border/70 bg-[#FFFFFF] px-5 py-4">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-muted">Room Type</div>
                   <div className="mt-2 text-base font-semibold capitalize text-brand-text">{student.room_type || 'Standard'}</div>
                 </div>
-                <div className="rounded-[24px] border border-brand-border/70 bg-[#fafbff] px-5 py-4">
+                <div className="rounded-[24px] border border-brand-border/70 bg-[#FFFFFF] px-5 py-4">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-muted">Warden</div>
                   <div className="mt-2 text-base font-semibold text-brand-text">{student.warden_name || 'Head Warden'}</div>
                 </div>
@@ -93,7 +93,7 @@ export default function StudentDashboardPortal() {
 
             </div>
           ) : (
-            <div className="rounded-[28px] border border-dashed border-gray-300 bg-[#fafbff] px-6 py-12">
+            <div className="rounded-[28px] border border-dashed border-gray-300 bg-[#FFFFFF] px-6 py-12">
               <EmptyState title="No room allocated yet" description="Please contact the hostel administration for your room assignment details." icon={<AlertCircle className="h-10 w-10" />} />
             </div>
           )}
@@ -107,7 +107,7 @@ export default function StudentDashboardPortal() {
           {recentNotices.length > 0 ? (
             <div className="space-y-4">
               {recentNotices.map(notice => (
-                <div key={notice.id} className="rounded-[24px] border border-brand-border/70 bg-[#fafbff] px-5 py-4">
+                <div key={notice.id} className="rounded-[24px] border border-brand-border/70 bg-[#FFFFFF] px-5 py-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <div className="text-base font-semibold text-brand-text">{notice.title}</div>
                     {notice.category === 'urgent' ? <Badge variant="danger">Urgent</Badge> : null}

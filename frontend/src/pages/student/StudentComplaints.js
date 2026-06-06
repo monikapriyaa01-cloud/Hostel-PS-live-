@@ -397,7 +397,7 @@ export default function StudentComplaints() {
                           </p>
 
                           <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                            <div className="rounded-[22px] border border-brand-border/60 bg-[#fafbff] px-4 py-3">
+                            <div className="rounded-[22px] border border-brand-border/60 bg-[#FFFFFF] px-4 py-3">
                               <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-muted">
                                 <CalendarDays className="h-3.5 w-3.5 text-brand-primary" strokeWidth={2} />
                                 Created
@@ -407,7 +407,7 @@ export default function StudentComplaints() {
                               </div>
                             </div>
 
-                            <div className="rounded-[22px] border border-brand-border/60 bg-[#fafbff] px-4 py-3">
+                            <div className="rounded-[22px] border border-brand-border/60 bg-[#FFFFFF] px-4 py-3">
                               <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-muted">
                                 <UserCog className="h-3.5 w-3.5 text-brand-primary" strokeWidth={2} />
                                 Assigned Desk
@@ -415,7 +415,7 @@ export default function StudentComplaints() {
                               <div className="mt-2 text-sm font-semibold text-brand-text">{categoryMeta.desk}</div>
                             </div>
 
-                            <div className="rounded-[22px] border border-brand-border/60 bg-[#fafbff] px-4 py-3">
+                            <div className="rounded-[22px] border border-brand-border/60 bg-[#FFFFFF] px-4 py-3">
                               <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-muted">
                                 <ChevronRight className="h-3.5 w-3.5 text-brand-primary" strokeWidth={2} />
                                 Room
@@ -425,7 +425,7 @@ export default function StudentComplaints() {
                               </div>
                             </div>
 
-                            <div className="rounded-[22px] border border-brand-border/60 bg-[#fafbff] px-4 py-3">
+                            <div className="rounded-[22px] border border-brand-border/60 bg-[#FFFFFF] px-4 py-3">
                               <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-muted">
                                 <CheckCheck className="h-3.5 w-3.5 text-brand-primary" strokeWidth={2} />
                                 Updated
@@ -677,14 +677,14 @@ export default function StudentComplaints() {
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">
-              <div className="rounded-[22px] border border-brand-border/70 bg-[#fafbff] px-4 py-4">
+              <div className="rounded-[22px] border border-brand-border/70 bg-[#FFFFFF] px-4 py-4">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-muted">Created On</div>
                 <div className="mt-2 text-sm font-semibold text-brand-text">
                   {format(new Date(selectedComplaint.created_at), 'dd MMM yyyy, hh:mm a')}
                 </div>
               </div>
 
-              <div className="rounded-[22px] border border-brand-border/70 bg-[#fafbff] px-4 py-4">
+              <div className="rounded-[22px] border border-brand-border/70 bg-[#FFFFFF] px-4 py-4">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-muted">Assigned Desk</div>
                 <div className="mt-2 text-sm font-semibold text-brand-text">
                   {(CATEGORY_META[selectedComplaint.category] || CATEGORY_META.other).desk}
@@ -700,7 +700,7 @@ export default function StudentComplaints() {
             ) : null}
 
             {selectedComplaint.attachment_url ? (
-              <div className="rounded-[24px] border border-brand-border/60 bg-[#fafbff] px-5 py-5">
+              <div className="rounded-[24px] border border-brand-border/60 bg-[#FFFFFF] px-5 py-5">
                 <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-muted mb-3">
                   <Paperclip className="h-3.5 w-3.5 text-brand-primary" strokeWidth={2} />
                   Attachment

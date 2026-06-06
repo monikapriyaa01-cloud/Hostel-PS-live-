@@ -58,13 +58,16 @@ export default function LoginPage() {
       <div className="hidden md:flex md:w-2/5 bg-brand-sidebar flex-col items-center justify-center px-12 py-12">
         <div className="max-w-sm text-center">
           {/* Logo */}
-          <div className="mb-6 flex justify-center">
-            <div className="h-[72px] w-[72px] rounded-full bg-white flex items-center justify-center">
-              <img
-                src="/bit-hostel-logo.png"
-                alt="Bannari Amman Institute of Technology"
-                className="h-16 w-16 object-contain"
-              />
+          <div className="mb-8 flex justify-center">
+            <div className="relative">
+              <div className="absolute inset-0 rounded-full bg-white/20 blur-xl scale-110" />
+              <div className="relative h-24 w-24 rounded-full bg-white shadow-[0_0_0_6px_rgba(255,255,255,0.15)] flex items-center justify-center">
+                <img
+                  src="/bit-hostel-logo.png"
+                  alt="Bannari Amman Institute of Technology"
+                  className="h-16 w-16 object-contain"
+                />
+              </div>
             </div>
           </div>
 
@@ -104,16 +107,20 @@ export default function LoginPage() {
         <div className="w-full max-w-[380px]">
           {/* Mobile Logo */}
           <div className="md:hidden mb-8 flex flex-col items-center">
-            <div className="h-16 w-16 rounded-full bg-white border-2 border-brand-border flex items-center justify-center mb-4">
-              <img
-                src="/bit-hostel-logo.png"
-                alt="Logo"
-                className="h-14 w-14 object-contain"
-              />
+            <div className="relative mb-4">
+              <div className="absolute inset-0 rounded-full bg-brand-primary/10 blur-lg scale-110" />
+              <div className="relative h-20 w-20 rounded-full bg-white border border-brand-border shadow-md flex items-center justify-center">
+                <img
+                  src="/bit-hostel-logo.png"
+                  alt="Bannari Amman Institute of Technology"
+                  className="h-14 w-14 object-contain"
+                />
+              </div>
             </div>
             <h2 className="text-xl font-bold text-brand-text font-display text-center">
               Hostel Management Portal
             </h2>
+            <p className="text-sm text-brand-muted mt-1">Bannari Amman Institute of Technology</p>
           </div>
 
           {/* Card */}

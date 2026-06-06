@@ -56,31 +56,23 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = useCallback(async (email, password) => {
-    try {
-      await authAPI.getCsrfToken();
-      const { data } = await authAPI.login({ email, password });
-      if (data.accessToken || data.token) {
-        localStorage.setItem('token', data.accessToken || data.token);
-      }
-      setUser(data.user);
-      return data;
-    } catch (err) {
-      throw err;
+    await authAPI.getCsrfToken();
+    const { data } = await authAPI.login({ email, password });
+    if (data.accessToken || data.token) {
+      localStorage.setItem('token', data.accessToken || data.token);
     }
+    setUser(data.user);
+    return data;
   }, []);
 
   const googleLogin = useCallback(async (credential) => {
-    try {
-      await authAPI.getCsrfToken();
-      const { data } = await authAPI.googleLogin(credential);
-      if (data.accessToken || data.token) {
-        localStorage.setItem('token', data.accessToken || data.token);
-      }
-      setUser(data.user);
-      return data;
-    } catch (err) {
-      throw err;
+    await authAPI.getCsrfToken();
+    const { data } = await authAPI.googleLogin(credential);
+    if (data.accessToken || data.token) {
+      localStorage.setItem('token', data.accessToken || data.token);
     }
+    setUser(data.user);
+    return data;
   }, []);
 
   const logout = useCallback(async () => {

@@ -1,12 +1,20 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 
-export default function TopNavBar({ pageTitle, brandingContent, theme = 'admin' }) {
+const ROLE_LABELS = {
+  admin: { label: 'Admin', color: 'bg-indigo-100 text-indigo-700' },
+  warden: { label: 'Warden', color: 'bg-sky-100 text-sky-700' },
+  student: { label: 'Student', color: 'bg-emerald-100 text-emerald-700' },
+  caretaker: { label: 'Caretaker', color: 'bg-amber-100 text-amber-700' },
+};
+
+export default function TopNavBar({ pageTitle, theme = 'admin' }) {
   const { user } = useAuth();
   const initials = user?.name?.charAt(0)?.toUpperCase() || 'U';
+  const roleInfo = ROLE_LABELS[user?.role] || { label: user?.role || 'User', color: 'bg-gray-100 text-gray-600' };
 
   return (
-    <div className="sticky top-0 z-30 border-b border-brand-border bg-white">
+    <div className="sticky top-0 z-30 border-b border-brand-border bg-white hidden lg:block">
       <div className="flex h-14 items-center justify-between px-6 lg:px-8">
         {/* Left: Page Title */}
         <div className="flex-1 min-w-0">
@@ -18,13 +26,26 @@ export default function TopNavBar({ pageTitle, brandingContent, theme = 'admin' 
           </h2>
         </div>
 
-        {/* Right: User Info Block + Avatar */}
+        {/* Right: User Info Block + Role Badge + Avatar */}
         <div className="flex items-center gap-3 ml-6">
+          {/* Role Badge */}
+          <span className={`hidden sm:inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${roleInfo.color}`}>
+            {roleInfo.label}
+          </span>
+
+          {/* Divider */}
+          <div className="hidden sm:block h-6 w-px bg-brand-border" />
+
           {/* User Name */}
           <div className="text-right hidden sm:block">
-            <div className="text-[13px] font-medium text-brand-text">
+            <div className="text-[13px] font-medium text-brand-text leading-tight">
               {user?.name || 'User'}
             </div>
+            {user?.email && (
+              <div className="text-[11px] text-brand-muted leading-tight truncate max-w-[160px]">
+                {user.email}
+              </div>
+            )}
           </div>
 
           {/* Divider */}

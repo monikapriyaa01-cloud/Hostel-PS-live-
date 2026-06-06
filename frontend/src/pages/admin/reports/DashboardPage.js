@@ -43,6 +43,17 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    dashboardAPI.getStats()
+      .then((res) => { if (!cancelled) setData(res.data); })
+      .catch(() => { if (!cancelled) setData(null); })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, []);
+
+  const handleRefresh = React.useCallback(() => {
+    setLoading(true);
     dashboardAPI.getStats()
       .then((res) => setData(res.data))
       .catch(() => setData(null))
@@ -152,7 +163,7 @@ export default function DashboardPage() {
               <h2 className="text-xl font-black tracking-[-0.02em] text-slate-900">Capacity Distribution by Hostel</h2>
               <p className="mt-1 text-sm text-slate-600">Occupied room capacity across all hostel blocks.</p>
             </div>
-            <Button variant="outline" onClick={() => window.location.reload()}>Refresh Data</Button>
+            <Button variant="outline" onClick={handleRefresh}>Refresh Data</Button>
           </div>
 
           <div className="h-[280px] w-full">

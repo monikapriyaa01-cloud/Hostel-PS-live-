@@ -70,11 +70,10 @@ function NavItem({ to, label, icon: Icon, onClick, end = false }) {
       onClick={onClick}
       children={({ isActive }) => (
         <div
-          className={`flex items-center gap-2 h-[38px] rounded-lg px-4 text-[13.5px] font-medium transition-all duration-150 m-0.5 mx-2 ${
-            isActive
+          className={`flex items-center gap-2 h-[38px] rounded-lg px-4 text-[13.5px] font-medium transition-all duration-150 m-0.5 mx-2 ${isActive
               ? 'bg-white/15 text-white border-l-3 border-blue-400 pl-[13px]'
               : 'text-white/70 hover:bg-white/8 hover:text-white'
-          }`}
+            }`}
         >
           <Icon className="h-[15px] w-[15px] stroke-[1.75]" />
           <span>{label}</span>
@@ -105,9 +104,9 @@ export default function Sidebar() {
       {/* Desktop Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[260px] flex-col bg-brand-sidebar shadow-[4px_0_20px_rgba(0,0,0,0.12)] lg:flex">
         {/* Logo Header */}
-        <div className="border-b border-white/10 px-5 py-5 bg-[#152F5A]">
+        <div className="border-b border-white/10 px-5 py-5 bg-[rgba(0,0,0,0.2)]">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+            <div className="h-11 w-11 rounded-full bg-white flex items-center justify-center flex-shrink-0 shadow-[0_0_0_3px_rgba(255,255,255,0.2)]">
               <img src="/bit-hostel-logo.png" alt="Logo" className="h-7 w-7 object-contain" />
             </div>
             <div className="leading-tight min-w-0">
@@ -152,7 +151,7 @@ export default function Sidebar() {
 
       {/* Main Content Area */}
       <div className="lg:pl-[260px] flex flex-col min-h-screen">
-        <TopNavBar 
+        <TopNavBar
           pageTitle={pageTitle}
           theme="admin"
         />
@@ -174,9 +173,9 @@ export default function Sidebar() {
             <div className="fixed inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
             <div className="relative flex w-[260px] flex-col bg-brand-sidebar shadow-xl">
               {/* Mobile Logo Header */}
-              <div className="border-b border-white/10 px-5 py-4 bg-[#152F5A] flex items-center justify-between">
+              <div className="border-b border-white/10 px-5 py-4 bg-[rgba(0,0,0,0.2)] flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-full bg-white flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-full bg-white flex items-center justify-center shadow-[0_0_0_2px_rgba(255,255,255,0.2)]">
                     <img src="/bit-hostel-logo.png" alt="Logo" className="h-6 w-6 object-contain" />
                   </div>
                   <div className="leading-tight">

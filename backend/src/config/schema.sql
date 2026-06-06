@@ -10,8 +10,13 @@ CREATE DATABASE IF NOT EXISTS hostel_mgmt
 
 USE hostel_mgmt;
 
+-- ============================================================
+--  ⚠️  RESET BLOCK — Drops all tables for a clean slate.
+--  Remove this section before running in production to
+--  avoid accidental data loss on schema re-runs.
+-- ============================================================
 SET FOREIGN_KEY_CHECKS = 0;
-DROP VIEW IF EXISTS wardens;
+DROP VIEW  IF EXISTS wardens;
 DROP TABLE IF EXISTS attendance;
 DROP TABLE IF EXISTS requests;
 DROP TABLE IF EXISTS hostel_applications;
@@ -23,6 +28,8 @@ DROP TABLE IF EXISTS warden_messages;
 DROP TABLE IF EXISTS complaints;
 DROP TABLE IF EXISTS security_incidents;
 DROP TABLE IF EXISTS login_attempts;
+DROP TABLE IF EXISTS audit_logs;
+DROP TABLE IF EXISTS refresh_tokens;
 DROP TABLE IF EXISTS allocations;
 DROP TABLE IF EXISTS students;
 DROP TABLE IF EXISTS floor_warden_assignments;
@@ -30,6 +37,10 @@ DROP TABLE IF EXISTS hostels;
 DROP TABLE IF EXISTS rooms;
 DROP TABLE IF EXISTS users;
 SET FOREIGN_KEY_CHECKS = 1;
+
+-- ============================================================
+--  TABLE DEFINITIONS
+-- ============================================================
 
 -- ── HOSTELS TABLE ──
 CREATE TABLE IF NOT EXISTS hostels (
@@ -125,7 +136,7 @@ CREATE TABLE IF NOT EXISTS students (
   room_id      INT DEFAULT NULL,
   -- FIX: keep these denormalized values in sync with the room during allocation.
   floor        TINYINT NULL DEFAULT NULL,
-  wing         ENUM('left','right') DEFAULT NULL,
+  wing         ENUM('left','right','north','south') DEFAULT NULL,
   joined_date  DATE,
   created_at   DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at   DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -185,8 +196,9 @@ CREATE TABLE IF NOT EXISTS notices (
   title       VARCHAR(200) NOT NULL,
   content     TEXT,
   category    ENUM('general','urgent','maintenance','accounts','events') DEFAULT 'general',
-  target      ENUM('all','block_a','block_b','block_c','block_d') DEFAULT 'all',
+  target      ENUM('all','block_a','block_b','block_c','block_d','block_e','block_f','block_g') DEFAULT 'all',
   posted_by   INT DEFAULT NULL,
+  expires_at  DATETIME DEFAULT NULL,
   created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at  DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (posted_by) REFERENCES users(id) ON DELETE SET NULL,
@@ -267,7 +279,7 @@ CREATE TABLE IF NOT EXISTS hostel_applications (
   student_id          INT NOT NULL,
   academic_year       VARCHAR(20) NOT NULL,
   semester            TINYINT NOT NULL,
-  preferred_block     ENUM('A','B','C','D') DEFAULT NULL,
+  preferred_block     ENUM('A','B','C','D','E','F','G') DEFAULT NULL,
   preferred_room_type ENUM('single','double','triple','quad') DEFAULT NULL,
   reason              TEXT,
   status              ENUM('pending','approved','rejected') DEFAULT 'pending',

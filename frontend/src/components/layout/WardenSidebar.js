@@ -77,9 +77,9 @@ export default function WardenSidebar() {
   return (
     <div className="min-h-screen bg-brand-surface font-sans">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[260px] flex-col bg-brand-sidebar shadow-[4px_0_20px_rgba(0,0,0,0.12)] lg:flex">
-        <div className="border-b border-white/10 px-5 py-5 bg-[#152F5A]">
+        <div className="border-b border-white/10 px-5 py-5 bg-[rgba(0,0,0,0.2)]">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+            <div className="h-11 w-11 rounded-full bg-white flex items-center justify-center flex-shrink-0 shadow-[0_0_0_3px_rgba(255,255,255,0.2)]">
               <img src="/bit-hostel-logo.png" alt="Logo" className="h-7 w-7 object-contain" />
             </div>
             <div className="leading-tight min-w-0">
@@ -135,9 +135,9 @@ export default function WardenSidebar() {
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div className="fixed inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
           <div className="relative flex w-[260px] flex-col bg-brand-sidebar shadow-xl">
-            <div className="border-b border-white/10 px-5 py-4 bg-[#152F5A] flex items-center justify-between">
+            <div className="border-b border-white/10 px-5 py-4 bg-[rgba(0,0,0,0.2)] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-full bg-white flex items-center justify-center">
+                <div className="h-10 w-10 rounded-full bg-white flex items-center justify-center shadow-[0_0_0_2px_rgba(255,255,255,0.2)]">
                   <img src="/bit-hostel-logo.png" alt="Logo" className="h-6 w-6 object-contain" />
                 </div>
                 <div className="leading-tight">

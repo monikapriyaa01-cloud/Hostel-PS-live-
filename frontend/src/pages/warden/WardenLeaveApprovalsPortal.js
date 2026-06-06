@@ -86,7 +86,7 @@ export default function WardenLeaveApprovalsPortal() {
             {leaves.map(leave => {
               const days = Math.ceil((new Date(leave.to_date) - new Date(leave.from_date)) / (1000 * 60 * 60 * 24)) + 1;
               return (
-                <div key={leave.id} className="rounded-[28px] border border-brand-border/70 bg-[#fafbff] p-5">
+                <div key={leave.id} className="rounded-[28px] border border-brand-border/70 bg-[#FFFFFF] p-5">
                   <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center gap-3">

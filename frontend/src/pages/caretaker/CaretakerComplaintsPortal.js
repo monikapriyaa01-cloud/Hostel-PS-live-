@@ -71,7 +71,7 @@ export default function CaretakerComplaintsPortal() {
             <option value="in_progress">In Progress</option>
             <option value="resolved">Resolved</option>
           </Select>
-          <div className="flex items-center rounded-[20px] border border-brand-border/70 bg-[#fafbff] px-5 text-sm font-medium text-brand-muted">
+          <div className="flex items-center rounded-[20px] border border-brand-border/70 bg-[#FFFFFF] px-5 text-sm font-medium text-brand-muted">
             <Filter className="mr-2 h-4 w-4" />
             {filteredComplaints.length} of {total}
           </div>
@@ -86,7 +86,7 @@ export default function CaretakerComplaintsPortal() {
         ) : (
           <div className="space-y-4">
             {filteredComplaints.map(complaint => (
-              <div key={complaint.id} className="rounded-[28px] border border-brand-border/70 bg-[#fafbff] p-5">
+              <div key={complaint.id} className="rounded-[28px] border border-brand-border/70 bg-[#FFFFFF] p-5">
                 <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center gap-2">

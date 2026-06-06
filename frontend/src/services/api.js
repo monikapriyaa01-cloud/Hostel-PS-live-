@@ -1,27 +1,29 @@
 import axios from 'axios';
 import toast from 'react-hot-toast';
 
+const BACKEND_PORT = '5000';
+
 const resolveApiBaseUrl = () => {
   const explicit = String(process.env.REACT_APP_API_URL || '').trim();
-  const isLocal3000 = (
+  const isLocalDev = (
     typeof window !== 'undefined'
     && window.location.hostname === 'localhost'
-    && window.location.port === '3000'
+    && window.location.port !== BACKEND_PORT // not the backend itself
   );
 
   if (explicit) {
-    // If configured as relative /api while running local app on :3000,
-    // call backend directly to avoid dependency on proxy middleware.
-    if (isLocal3000 && explicit === '/api') {
-      return 'http://localhost:5000/api';
+    // If configured as a relative path (e.g. /api) while running on any local
+    // dev port, call the backend directly to avoid the CRA proxy dependency.
+    // This handles port 3000, 5001, or any other port CRA chooses.
+    if (isLocalDev && explicit.startsWith('/')) {
+      return `http://localhost:${BACKEND_PORT}${explicit}`;
     }
     return explicit;
   }
 
-  // In local dev, the app can run on :3000 without CRA proxy (e.g. static server).
-  // Fall back to direct backend URL so /api requests do not 404 on the frontend server.
-  if (isLocal3000) {
-    return 'http://localhost:5000/api';
+  // No explicit env var — fall back to direct backend URL in local dev.
+  if (isLocalDev) {
+    return `http://localhost:${BACKEND_PORT}/api`;
   }
 
   return '/api';
@@ -331,9 +333,7 @@ export const usersAPI = {
   delete:  (id)   => api.delete(`/users/${id}`),
 };
 
-export default api;
 
-// ── Warden ↔ Admin Messaging ──────────────────────────────────
 export const messagesAPI = {
   wardenSend:        (d)    => api.post('/messages/warden/send', d),
   wardenGetSent:     ()     => api.get('/messages/warden/sent'),
@@ -369,3 +369,5 @@ export const hostelsAPI = {
 export const myRoomAPI = {
   get: () => api.get('/student/my-room'),
 };
+
+export default api;
